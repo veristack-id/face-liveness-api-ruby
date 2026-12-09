@@ -1,0 +1,5 @@
+Sample images
+
+liveness-*.jpg
+  The sample images from the playground on veristack.id: a live selfie, two spoof
+  attempts and a portrait. They are used only to demonstrate the API.

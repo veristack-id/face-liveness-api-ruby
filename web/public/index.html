@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Veristack face liveness demo</title>
+<link rel="stylesheet" href="common.css" />
+<style>
+  img.one { max-width: 100%; max-height: 320px; border-radius: 8px; border: 1px solid var(--line); display: block; }
+  input[type=range] { width: 100%; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Veristack | Face liveness</h1>
+  <span>Is this a live person, or a photo, screen replay or mask? The browser calls a local proxy that adds your API key.</span>
+</header>
+
+<main>
+  <section class="active">
+    <form class="card" id="liveness-form">
+      <h2>Check a selfie</h2>
+      <p class="hint"><code class="ep">POST /face/liveness</code> One selfie in, a decision and a score out.</p>
+      <label>Selfie</label>
+      <input type="file" name="image" accept="image/*" required />
+      <div class="samples" id="samples"></div>
+      <label>Threshold <small id="thr-val">0.70 (API default)</small></label>
+      <input type="range" id="thr" min="0.3" max="0.95" step="0.01" value="0.7" />
+      <button class="btn">Check liveness</button>
+    </form>
+    <div class="card" id="liveness-out"><p class="hint">Pick an image, or click one of the sample photos.</p></div>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
