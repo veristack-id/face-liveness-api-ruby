@@ -10,7 +10,7 @@
 
 Ruby 3.0+ client and runnable scripts for the [Veristack face liveness API](https://veristack.id/apis/face-liveness?utm_source=github&utm_medium=readme&utm_campaign=face-liveness-api-ruby&utm_content=intro), built on the standard library (`net/http`, no gems for the client). A local browser demo is included. `check_liveness` tells a live, physically present person from a printed photo, a screen replay or a mask, and the capture report lets you ask for a retake instead of turning away a genuine person with a poor photo.
 
-Looking for another language? See [face-liveness-api-javascript](https://github.com/veristack-ai/face-liveness-api-javascript), [face-liveness-api-python](https://github.com/veristack-ai/face-liveness-api-python) and [face-liveness-api-go](https://github.com/veristack-ai/face-liveness-api-go).
+Looking for another language? See [face-liveness-api-javascript](https://github.com/veristack-id/face-liveness-api-javascript), [face-liveness-api-python](https://github.com/veristack-id/face-liveness-api-python) and [face-liveness-api-go](https://github.com/veristack-id/face-liveness-api-go).
 
 **[API reference](https://veristack.id/docs?utm_source=github&utm_medium=readme&utm_campaign=face-liveness-api-ruby&utm_content=quicklinks#face-liveness)** |
 **[Try it in the browser](https://veristack.id/playground?utm_source=github&utm_medium=readme&utm_campaign=face-liveness-api-ruby&utm_content=quicklinks)** |
@@ -77,7 +77,7 @@ Errors are `Veristack::Error` exceptions with `status`, `code`, `message` and `r
 - `capture_checks` can be `null`. When it reports a poor capture (facing away, face covered, eyes closed, face too small, low quality, bad lighting), ask for a new selfie instead of rejecting the person. `gate` does this for you.
 - A photo without a face is not an error: you get `200` with `decision: "no_face"`.
 - The default threshold (0.7) is not calibrated for your traffic. Pass your own `threshold` once you have test data.
-- Liveness checks a single image. To also check that the selfie matches the photo on an ID, see the [face recognition examples](https://github.com/veristack-ai/face-recognition-api-ruby) or `POST /verify`.
+- Liveness checks a single image. To also check that the selfie matches the photo on an ID, see the [face recognition examples](https://github.com/veristack-id/face-recognition-api-ruby) or `POST /verify`.
 - Errors look like `{"error": {"code", "message"}, "request_id"}`. `401` means a bad key, `402` a balance that is too low and `503` an engine that can't serve the request right now. Quote the `request_id` if you contact support.
 
 The `liveness-*.jpg` sample images come from the playground on veristack.id. See `samples/ATTRIBUTION.txt`.
@@ -104,11 +104,11 @@ No. It only checks that a real person is present. Matching is a separate call, `
 
 | API | JavaScript | Python | Go | Ruby |
 |---|---|---|---|---|
-| Face recognition | [JavaScript](https://github.com/veristack-ai/face-recognition-api-javascript) | [Python](https://github.com/veristack-ai/face-recognition-api-python) | [Go](https://github.com/veristack-ai/face-recognition-api-go) | [Ruby](https://github.com/veristack-ai/face-recognition-api-ruby) |
-| Face liveness | [JavaScript](https://github.com/veristack-ai/face-liveness-api-javascript) | [Python](https://github.com/veristack-ai/face-liveness-api-python) | [Go](https://github.com/veristack-ai/face-liveness-api-go) | **this repo** |
-| ID document verification | [JavaScript](https://github.com/veristack-ai/id-document-verification-api-javascript) | [Python](https://github.com/veristack-ai/id-document-verification-api-python) | [Go](https://github.com/veristack-ai/id-document-verification-api-go) | [Ruby](https://github.com/veristack-ai/id-document-verification-api-ruby) |
-| Document liveness | [JavaScript](https://github.com/veristack-ai/document-liveness-api-javascript) | [Python](https://github.com/veristack-ai/document-liveness-api-python) | [Go](https://github.com/veristack-ai/document-liveness-api-go) | [Ruby](https://github.com/veristack-ai/document-liveness-api-ruby) |
-| Synthetic test documents | [JavaScript](https://github.com/veristack-ai/synthetic-test-documents-api-javascript) | [Python](https://github.com/veristack-ai/synthetic-test-documents-api-python) | [Go](https://github.com/veristack-ai/synthetic-test-documents-api-go) | [Ruby](https://github.com/veristack-ai/synthetic-test-documents-api-ruby) |
+| Face recognition | [JavaScript](https://github.com/veristack-id/face-recognition-api-javascript) | [Python](https://github.com/veristack-id/face-recognition-api-python) | [Go](https://github.com/veristack-id/face-recognition-api-go) | [Ruby](https://github.com/veristack-id/face-recognition-api-ruby) |
+| Face liveness | [JavaScript](https://github.com/veristack-id/face-liveness-api-javascript) | [Python](https://github.com/veristack-id/face-liveness-api-python) | [Go](https://github.com/veristack-id/face-liveness-api-go) | **this repo** |
+| ID document verification | [JavaScript](https://github.com/veristack-id/id-document-verification-api-javascript) | [Python](https://github.com/veristack-id/id-document-verification-api-python) | [Go](https://github.com/veristack-id/id-document-verification-api-go) | [Ruby](https://github.com/veristack-id/id-document-verification-api-ruby) |
+| Document liveness | [JavaScript](https://github.com/veristack-id/document-liveness-api-javascript) | [Python](https://github.com/veristack-id/document-liveness-api-python) | [Go](https://github.com/veristack-id/document-liveness-api-go) | [Ruby](https://github.com/veristack-id/document-liveness-api-ruby) |
+| Synthetic test documents | [JavaScript](https://github.com/veristack-id/synthetic-test-documents-api-javascript) | [Python](https://github.com/veristack-id/synthetic-test-documents-api-python) | [Go](https://github.com/veristack-id/synthetic-test-documents-api-go) | [Ruby](https://github.com/veristack-id/synthetic-test-documents-api-ruby) |
 
 ## About Veristack
 
